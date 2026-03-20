@@ -20,10 +20,9 @@
 #include <graphics/gfxmacros.h>
 #include <exec/memory.h>
 
-#include <clib/layers_protos.h>
-#include <clib/alib_protos.h>	/* For Coerce/Do/DoSuperMethod */
+#include <proto/layers.h>
+#include <proto/alib.h>	/* For Coerce/Do/DoSuperMethod */
 
-#include <pragmas/layers_pragmas.h>
 
 /******************************************************************************/
 
@@ -145,7 +144,7 @@ TE_FreeVec(
 	{
 		ULONG * mem = address;
 
-		AsmFreePooled(tec->tec_MemoryPoolHeader,&mem[-1],mem[-1],SysBase);
+		AsmFreePooled(tec->tec_MemoryPoolHeader,&mem[-1],mem[-1],(struct Library *)SysBase);
 	}
 }
 
@@ -167,7 +166,7 @@ TE_AllocVec(
 		else
 			poolHeader = tec->tec_MemoryPoolHeader;
 
-		mem = AsmAllocPooled(poolHeader,sizeof(*mem) + size,SysBase);
+		mem = AsmAllocPooled(poolHeader,sizeof(*mem) + size,(struct Library *)SysBase);
 		if(mem != NULL)
 		{
 			(*mem++) = sizeof(*mem) + size;
@@ -368,7 +367,7 @@ TE_SetWriteMask(
 	struct TextEditContext *	tec,
 	UBYTE						mask)
 {
-	if(GfxBase->lib_Version < 39)
+	if(GfxBase->LibNode.lib_Version < 39)
 		tec->tec_RastPort->Mask = mask;
 	else
 		SetWriteMask(tec->tec_RastPort,mask);
@@ -387,7 +386,7 @@ TE_SetABPenDrMd(
 	LONG						bgPen,
 	LONG						drawMode)
 {
-	if(GfxBase->lib_Version < 39)
+	if(GfxBase->LibNode.lib_Version < 39)
 	{
 		if(fgPen != OLD_FgPen)
 			SetAPen(tec->tec_RastPort,fgPen);
@@ -479,7 +478,7 @@ TE_ScrollComplete(
 	LONG						deltaX,
 	LONG						deltaY)
 {
-	if(GfxBase->lib_Version < 39)
+	if(GfxBase->LibNode.lib_Version < 39)
 	{
 		ScrollRaster(tec->tec_RastPort,deltaX,deltaY,
 			tec->tec_Left,tec->tec_Top,
@@ -587,7 +586,7 @@ VOID
 TE_DeleteTextEditContext(struct TextEditContext * tec)
 {
 	if(tec != NULL)
-		AsmDeletePool(tec->tec_MemoryPoolHeader,SysBase);
+		AsmDeletePool(tec->tec_MemoryPoolHeader,(struct Library *)SysBase);
 }
 
 struct TextEditContext *
@@ -598,7 +597,7 @@ TE_CreateTextEditContext(
 	struct TextEditContext * tec = NULL;
 	APTR memoryPoolHeader;
 
-	memoryPoolHeader = AsmCreatePool(MEMF_ANY|MEMF_PUBLIC,2048,2048,SysBase);
+	memoryPoolHeader = AsmCreatePool(MEMF_ANY|MEMF_PUBLIC,2048,2048,(struct Library *)SysBase);
 	if(memoryPoolHeader != NULL)
 	{
 		tec = TE_AllocVec((struct TextEditContext *)memoryPoolHeader,sizeof(*tec),MEMF_ANY|MEMF_CLEAR|MEMF_LOCAL);
@@ -629,7 +628,7 @@ TE_CreateTextEditContext(
 		}
 		else
 		{
-			AsmDeletePool(memoryPoolHeader,SysBase);
+			AsmDeletePool(memoryPoolHeader,(struct Library *)SysBase);
 		}
 	}
 

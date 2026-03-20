@@ -49,7 +49,7 @@ LTP_FixExtraLabel(RootMenu *Root,LONG *ErrorPtr)
 
 				// Make room for the extra label data
 
-			if(IntuiText = AsmAllocPooled(Root->Pool,sizeof(struct IntuiText),SysBase))
+			if(IntuiText = AsmAllocPooled(Root->Pool,sizeof(struct IntuiText),(struct Library *)SysBase))
 			{
 					// Fill it in
 

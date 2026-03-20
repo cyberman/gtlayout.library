@@ -486,7 +486,7 @@ LibInit(
 
 		InitSemaphore(&GTLayoutBase->LockSemaphore);
 
-		result = GTLayoutBase;
+		result = (struct Library *)GTLayoutBase;
 	}
 
 		/* If the initialization failed, we will have to release
@@ -510,7 +510,7 @@ LibInit(
 STATIC struct Library * LIBENT
 LibOpen(REG(a6) struct GTLayoutBase *GTLayoutBase)
 {
-	struct Library *result = GTLayoutBase;
+	struct Library *result = (struct Library *)GTLayoutBase;
 	UWORD openCnt;
 
 	openCnt = GTLayoutBase->LibNode.lib_OpenCnt;
@@ -602,65 +602,65 @@ LibNull(VOID)
 
 STATIC const APTR LibVectors[] =
 {
-	LibOpen,
-	LibClose,
-	LibExpunge,
-	LibNull,
+	(APTR)LibOpen,
+	(APTR)LibClose,
+	(APTR)LibExpunge,
+	(APTR)LibNull,
 
-	LT_LevelWidth,
-	LT_DeleteHandle,
-	LT_CreateHandle,
-	LT_CreateHandleTagList,
-	LT_Rebuild,
-	LT_HandleInput,
-	LT_BeginRefresh,
-	LT_EndRefresh,
-	LT_GetAttributesA,
-	LT_SetAttributesA,
-	LT_AddA,
-	LT_NewA,
-	LT_EndGroup,
-	LT_LayoutA,
-	LT_LayoutMenusA,
-	LibNull,	/* There used to be a FRACTION_KIND support routine here. */
-	LibNull,	/* There used to be a FRACTION_KIND support routine here. */
-	LibNull,	/* There used to be a FRACTION_KIND support routine here. */
-	LT_LabelWidth,
-	LT_LabelChars,
-	LT_LockWindow,
-	LT_UnlockWindow,
-	LT_DeleteWindowLock,
-	LT_ShowWindow,
-	LT_Activate,
-	LT_PressButton,
-	LT_GetCode,
-	LT_GetIMsg,
-	LT_ReplyIMsg,
-	LT_BuildA,
-	LT_RebuildTagList,
-	LT_UpdateStrings,
+	(APTR)LT_LevelWidth,
+	(APTR)LT_DeleteHandle,
+	(APTR)LT_CreateHandle,
+	(APTR)LT_CreateHandleTagList,
+	(APTR)LT_Rebuild,
+	(APTR)LT_HandleInput,
+	(APTR)LT_BeginRefresh,
+	(APTR)LT_EndRefresh,
+	(APTR)LT_GetAttributesA,
+	(APTR)LT_SetAttributesA,
+	(APTR)LT_AddA,
+	(APTR)LT_NewA,
+	(APTR)LT_EndGroup,
+	(APTR)LT_LayoutA,
+	(APTR)LT_LayoutMenusA,
+	(APTR)LibNull,	/* There used to be a FRACTION_KIND support routine here. */
+	(APTR)LibNull,	/* There used to be a FRACTION_KIND support routine here. */
+	(APTR)LibNull,	/* There used to be a FRACTION_KIND support routine here. */
+	(APTR)LT_LabelWidth,
+	(APTR)LT_LabelChars,
+	(APTR)LT_LockWindow,
+	(APTR)LT_UnlockWindow,
+	(APTR)LT_DeleteWindowLock,
+	(APTR)LT_ShowWindow,
+	(APTR)LT_Activate,
+	(APTR)LT_PressButton,
+	(APTR)LT_GetCode,
+	(APTR)LT_GetIMsg,
+	(APTR)LT_ReplyIMsg,
+	(APTR)LT_BuildA,
+	(APTR)LT_RebuildTagList,
+	(APTR)LT_UpdateStrings,
 
 #ifdef DO_MENUS
-	LT_DisposeMenu,
-	LT_NewMenuTemplate,
-	LT_NewMenuTagList,
-	LT_MenuControlTagList,
-	LT_GetMenuItem,
-	LT_FindMenuCommand,
+	(APTR)LT_DisposeMenu,
+	(APTR)LT_NewMenuTemplate,
+	(APTR)LT_NewMenuTagList,
+	(APTR)LT_MenuControlTagList,
+	(APTR)LT_GetMenuItem,
+	(APTR)LT_FindMenuCommand,
 #else
-	LibNull,
-	LibNull,
-	LibNull,
-	LibNull,
-	LibNull,
-	LibNull,
+	(APTR)LibNull,
+	(APTR)LibNull,
+	(APTR)LibNull,
+	(APTR)LibNull,
+	(APTR)LibNull,
+	(APTR)LibNull,
 #endif /* DO_MENUS */
 
-	LT_NewLevelWidth,
-	LT_Refresh,
-	LT_CatchUpRefresh,
-	LT_GetWindowUserData,
-	LT_Redraw,
+	(APTR)LT_NewLevelWidth,
+	(APTR)LT_Refresh,
+	(APTR)LT_CatchUpRefresh,
+	(APTR)LT_GetWindowUserData,
+	(APTR)LT_Redraw,
 
 	(APTR)-1
 };
@@ -678,9 +678,9 @@ struct LibInitData
 const struct LibInitData LibInitTab =
 {
 	sizeof(struct GTLayoutBase),
-	LibVectors,
+	(APTR)LibVectors,
 	NULL,
-	LibInit
+	(APTR)LibInit
 };
 
 /*****************************************************************************/
@@ -698,13 +698,13 @@ const STRPTR VersTag = "$VER: " VERS " (" DATE ") " CPU_TYPE;
 const struct Resident RomTag =
 {
 	RTC_MATCHWORD,
-	&RomTag,
-	&RomTag + 1,
+	(APTR)&RomTag,
+	(APTR)(&RomTag + 1),
 	RTF_AUTOINIT,
 	VERSION,
 	NT_LIBRARY,
 	0,
 	"gtlayout.library",
 	VSTRING,
-	&LibInitTab
+	(APTR)&LibInitTab
 };

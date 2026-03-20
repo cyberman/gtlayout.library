@@ -13,8 +13,7 @@
 
 /*****************************************************************************/
 
-#include <clib/keymap_protos.h>
-#include <pragmas/keymap_pragmas.h>
+#include <proto/keymap.h>
 
 /*****************************************************************************/
 
@@ -348,7 +347,7 @@ LT_HandleInput(REG(a0) LayoutHandle *Handle,REG(d0) ULONG MsgQualifier,REG(a1) U
 						Box.Height	= Handle->Window->Height;
 					}
 
-					Message.Handle = Handle;
+					Message.Handle = (PublicLayoutHandle *)Handle;
 
 					CallHookPkt(Handle->HelpHook,&Message,&Box);
 				}
@@ -1790,7 +1789,7 @@ LT_HandleInput(REG(a0) LayoutHandle *Handle,REG(d0) ULONG MsgQualifier,REG(a1) U
 							Box.Width	= Node->Width;
 							Box.Height	= Node->Height;
 
-							Message.Handle = Handle;
+							Message.Handle = (PublicLayoutHandle *)Handle;
 
 							CallHookPkt(Handle->HelpHook,&Message,&Box);
 
@@ -1840,7 +1839,7 @@ LT_HandleInput(REG(a0) LayoutHandle *Handle,REG(d0) ULONG MsgQualifier,REG(a1) U
 							Box.Width	= Node->Width;
 							Box.Height	= Node->Height;
 
-							Message.Handle = Handle;
+							Message.Handle = (PublicLayoutHandle *)Handle;
 
 							CallHookPkt(Handle->HelpHook,&Message,&Box);
 

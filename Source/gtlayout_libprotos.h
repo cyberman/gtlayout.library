@@ -10,6 +10,18 @@
 #ifndef _GTLAYOUT_LIBPROTOS_H
 #define _GTLAYOUT_LIBPROTOS_H 1
 
+#ifndef EXEC_PORTS_H
+#include <exec/ports.h>
+#endif
+
+#ifndef UTILITY_HOOKS_H
+#include <utility/hooks.h>
+#endif
+
+#ifndef INTUITION_SGHOOKS_H
+#include <intuition/sghooks.h>
+#endif
+
 /* gtlayout_lib.c */
 LONG ReturnError(VOID);
 
@@ -32,7 +44,7 @@ VOID LTP_AdjustMenuPosition(RootMenu *Root);
 ULONG LTP_Atol(STRPTR String);
 
 /* LTP_BackFillRoutine.c */
-VOID SAVE_DS ASM LTP_BackfillRoutine(REG(a0) struct Hook *Hook, REG(a1) struct LayerMsg *Bounds, REG(a2) struct RastPort *RPort);
+VOID SAVE_DS ASM LTP_BackfillRoutine(REG(a0) struct Hook *Hook, REG(a1) APTR msg, REG(a2) struct RastPort *RPort);
 
 /* LTP_BitMap.c */
 LONG LTP_GetDepth(struct BitMap *BitMap);

@@ -16,10 +16,10 @@
 #include <exec/memory.h>
 #include <libraries/locale.h>
 
-#include <clib/alib_protos.h>	/* For NewList */
-
-#include <clib/locale_protos.h>
-#include <pragmas/locale_pragmas.h>
+#include <proto/alib.h>	/* For NewList */
+#define __NOLIBBASE__
+#define __NOLIBBASE__
+#include <proto/locale.h>
 
 /*****************************************************************************/
 
@@ -89,11 +89,11 @@ LT_Init(VOID)
 	{
 		extern struct Library __far * AbsExecBase;
 
-		SysBase = AbsExecBase;
+		SysBase = (struct ExecBase *)AbsExecBase;
 	}
 	#endif	// LINK_LIB
 
-	if(SysBase == NULL || SysBase->lib_Version < 37)
+	if(SysBase == NULL || SysBase->LibNode.lib_Version < 37)
 	{
 		success = FALSE;
 	}
@@ -101,8 +101,8 @@ LT_Init(VOID)
 	{
 		STATIC struct LibraryInitEntry InitTable[] =
 		{
-			TRUE,	"intuition.library",	&IntuitionBase,
-			TRUE,	"graphics.library",		&GfxBase,
+			TRUE,	"intuition.library",	(struct Library **)&IntuitionBase,
+			TRUE,	"graphics.library",		(struct Library **)&GfxBase,
 			TRUE,	"utility.library",		&UtilityBase,
 			TRUE,	"gadtools.library",		&GadToolsBase,
 			TRUE,	"keymap.library",		&KeymapBase,
@@ -156,8 +156,8 @@ LT_Init(VOID)
 
 		LONG i;
 
-		V39 = (BOOLEAN)(SysBase->lib_Version >= 39);
-		V40 = (BOOLEAN)(SysBase->lib_Version >= 40);
+		V39 = (BOOLEAN)(SysBase->LibNode.lib_Version >= 39);
+		V40 = (BOOLEAN)(SysBase->LibNode.lib_Version >= 40);
 
 		InitSemaphore(&LTP_LockSemaphore);
 		NewList((struct List *)&LTP_LockList);
@@ -265,7 +265,7 @@ LT_Init(VOID)
 VOID LIBENT
 LT_Exit(VOID)
 {
-	if(SysBase != NULL && SysBase->lib_Version >= 37)
+	if(SysBase != NULL && SysBase->LibNode.lib_Version >= 37)
 	{
 		#ifdef DO_PICKSHORTCUTS
 		{
@@ -326,22 +326,22 @@ LT_Exit(VOID)
 			DefaultLocale = NULL;
 		}
 
-		CloseLibrary(LocaleBase);
+		CloseLibrary((struct Library *)LocaleBase);
 		LocaleBase = NULL;
 
-		CloseLibrary(KeymapBase);
+		CloseLibrary((struct Library *)KeymapBase);
 		KeymapBase = NULL;
 
-		CloseLibrary(GadToolsBase);
+		CloseLibrary((struct Library *)GadToolsBase);
 		GadToolsBase = NULL;
 
-		CloseLibrary(UtilityBase);
+		CloseLibrary((struct Library *)UtilityBase);
 		UtilityBase = NULL;
 
-		CloseLibrary(GfxBase);
+		CloseLibrary((struct Library *)GfxBase);
 		GfxBase = NULL;
 
-		CloseLibrary(IntuitionBase);
+		CloseLibrary((struct Library *)IntuitionBase);
 		IntuitionBase = NULL;
 	}
 }

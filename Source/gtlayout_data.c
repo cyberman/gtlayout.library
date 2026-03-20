@@ -12,11 +12,11 @@
 #endif
 
 #ifndef LINK_LIB
-struct Library * SysBase;
+struct ExecBase * SysBase;
 #endif /* !LINK_LIB */
 
-struct Library *	IntuitionBase;
-struct Library *	GfxBase;
+struct IntuitionBase * IntuitionBase;
+struct GfxBase * GfxBase;
 struct Library *	UtilityBase;
 struct Library *	GadToolsBase;
 struct Library *	KeymapBase;

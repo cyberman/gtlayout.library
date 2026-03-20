@@ -205,9 +205,9 @@ LT_DeleteHandle(REG(a0) LayoutHandle *Handle)
 				{
 					if(intuiMsg->IDCMPWindow == Handle->Window)
 					{
-						Remove(intuiMsg);
+						Remove((struct Node *)intuiMsg);
 
-						ReplyMsg(intuiMsg);
+						ReplyMsg((struct Message *)intuiMsg);
 					}
 				}
 
@@ -248,6 +248,6 @@ LT_DeleteHandle(REG(a0) LayoutHandle *Handle)
 		}
 		#endif
 
-		AsmDeletePool(Handle->Pool,SysBase);
+		AsmDeletePool(Handle->Pool,(struct Library *)SysBase);
 	}
 }

@@ -17,7 +17,7 @@
 
 #include <dos/dos.h>	/* For AmigaDOS error definitions */
 
-#include <clib/alib_protos.h>	/* For NewList */
+#include <proto/alib.h>	/* For NewList */
 
 /*****************************************************************************/
 
@@ -41,13 +41,13 @@ LTP_NewMenu(struct Screen *Screen,struct TextAttr *TextAttr,struct Image *AmigaG
 
 			// Wrap all the allocations into a pool
 
-		if(Pool = AsmCreatePool(MEMF_ANY | MEMF_PUBLIC | MEMF_CLEAR,1024,1024,SysBase))
+		if(Pool = AsmCreatePool(MEMF_ANY | MEMF_PUBLIC | MEMF_CLEAR,1024,1024,(struct Library *)SysBase))
 		{
 			struct RootMenu *Root;
 
 				// Create the root
 
-			if(Root = (struct RootMenu *)AsmAllocPooled(Pool,sizeof(struct RootMenu),SysBase))
+			if(Root = (struct RootMenu *)AsmAllocPooled(Pool,sizeof(struct RootMenu),(struct Library *)SysBase))
 			{
 				Root->Pool = Pool;
 
@@ -189,7 +189,7 @@ LTP_NewMenu(struct Screen *Screen,struct TextAttr *TextAttr,struct Image *AmigaG
 			else
 				Error = ERROR_NO_FREE_STORE;
 
-			AsmDeletePool(Pool,SysBase);
+			AsmDeletePool(Pool,(struct Library *)SysBase);
 		}
 		else
 			Error = ERROR_NO_FREE_STORE;

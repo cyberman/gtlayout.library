@@ -13,8 +13,7 @@
 
 /*****************************************************************************/
 
-#include <clib/diskfont_protos.h>
-#include <pragmas/diskfont_pragmas.h>
+#include <proto/diskfont.h>
 
 /*****************************************************************************/
 
@@ -31,7 +30,7 @@ LTP_GetDefaultFont(struct TTextAttr *TextAttr)
 
 	memset(TextAttr,0,sizeof(*TextAttr));
 
-	AskFont(&LocalRastPort,TextAttr);
+	AskFont(&LocalRastPort,(struct TextAttr *)TextAttr);
 }
 
 

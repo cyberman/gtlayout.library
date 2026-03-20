@@ -11,9 +11,9 @@
 extern BOOLEAN			V39,
 				V40;
 
-extern struct Library *		SysBase;
-extern struct Library *		IntuitionBase;
-extern struct Library *		GfxBase;
+extern struct ExecBase * SysBase;
+extern struct IntuitionBase * IntuitionBase;
+extern struct GfxBase * GfxBase;
 extern struct Library *		UtilityBase;
 extern struct Library *		GadToolsBase;
 extern struct Library *		KeymapBase;

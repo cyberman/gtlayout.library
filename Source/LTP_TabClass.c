@@ -18,7 +18,7 @@
 #include <exec/memory.h>
 #include <hardware/blit.h>
 
-#include <clib/alib_protos.h>	/* For Coerce/Do/DoSuperMethod */
+#include <proto/alib.h>	/* For Coerce/Do/DoSuperMethod */
 
 #include <stdarg.h>
 

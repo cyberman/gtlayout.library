@@ -23,7 +23,7 @@ LTP_Alloc(LayoutHandle *handle,ULONG amount)
 	APTR result;
 
 	if(amount > 0)
-		result = AsmAllocPooled(handle->Pool,amount,SysBase);
+		result = AsmAllocPooled(handle->Pool,amount,(struct Library *)SysBase);
 	else
 		result = NULL;
 
@@ -41,5 +41,5 @@ VOID
 LTP_Free(LayoutHandle *handle,APTR mem,ULONG memsize)
 {
 	if(mem && memsize > 0)
-		AsmFreePooled(handle->Pool,mem,memsize,SysBase);
+		AsmFreePooled(handle->Pool,mem,memsize,(struct Library *)SysBase);
 }

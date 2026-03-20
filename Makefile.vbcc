@@ -1,15 +1,19 @@
 VBCC ?= /opt/amiga/vbcc
-VC   := vc +aos68k
+VC   := vc
 
+TARGET  := gtlayout.library
 SRC_DIR := Source
 OBJ_DIR := build/vbcc
 
 SOURCES := $(wildcard $(SRC_DIR)/*.c)
 OBJECTS := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
 
+# conservative order: resident/lib module first
+LIB_OBJS := $(OBJ_DIR)/gtlayout_lib.o $(filter-out $(OBJ_DIR)/gtlayout_lib.o,$(OBJECTS))
+
 .PHONY: all objs clean list
 
-all: objs
+all: $(TARGET)
 
 objs: $(OBJECTS)
 
@@ -17,11 +21,13 @@ $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	VBCC=$(VBCC) $(VC) -c $< -o $@
+	VBCC=$(VBCC) $(VC) +aos68k -c $< -o $@
+
+$(TARGET): $(OBJECTS)
+	VBCC=/opt/amiga/vbcc vc +aos68km -nostdlib $(LIB_OBJS) -lamiga -lvcs -o gtlayout.library
 
 list:
 	@printf '%s\n' $(SOURCES)
 
 clean:
-	rm -rf $(OBJ_DIR)
-
+	rm -rf $(OBJ_DIR) $(TARGET)

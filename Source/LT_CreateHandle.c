@@ -15,8 +15,7 @@
 
 #include <exec/memory.h>
 
-#include <clib/keymap_protos.h>
-#include <pragmas/keymap_pragmas.h>
+#include <proto/keymap.h>
 
 #include <stdarg.h>
 
@@ -327,9 +326,9 @@ LT_CreateHandleTagList(REG(a0) struct Screen *Screen,REG(a1) struct TagItem *Tag
 		UnlockThePubScreen = FALSE;
 	}
 
-	if(Pool = AsmCreatePool(MEMF_PUBLIC | MEMF_ANY | MEMF_CLEAR,1024,1024,SysBase))
+	if(Pool = AsmCreatePool(MEMF_PUBLIC | MEMF_ANY | MEMF_CLEAR,1024,1024,(struct Library *)SysBase))
 	{
-		if(Handle = AsmAllocPooled(Pool,sizeof(LayoutHandle),SysBase))
+		if(Handle = AsmAllocPooled(Pool,sizeof(LayoutHandle),(struct Library *)SysBase))
 		{
 			struct TagItem	*List,
 							*Entry;
@@ -613,7 +612,7 @@ LT_CreateHandleTagList(REG(a0) struct Screen *Screen,REG(a1) struct TagItem *Tag
 			LT_DeleteHandle(Handle);
 		}
 		else
-			AsmDeletePool(Pool,SysBase);
+			AsmDeletePool(Pool,(struct Library *)SysBase);
 	}
 	else
 		UnlockPubScreen(NULL,PubScreen);

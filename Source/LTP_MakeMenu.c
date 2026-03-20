@@ -26,11 +26,11 @@ LTP_MakeMenu(RootMenu *Root,MenuNode *Menu,struct NewMenu *Template)
 		// If none is provided, roll our own
 
 	if(!Menu)
-		Menu = (MenuNode *)AsmAllocPooled(Root->Pool,sizeof(MenuNode),SysBase);
+		Menu = (MenuNode *)AsmAllocPooled(Root->Pool,sizeof(MenuNode),(struct Library *)SysBase);
 
 	if(Menu)
 	{
-		STRPTR Label = Template->nm_Label;
+		STRPTR Label = (STRPTR)Template->nm_Label;
 
 			// Use the screen font for the layout
 

@@ -17,13 +17,11 @@
 
 /******************************************************************************/
 
-#include <clib/keymap_protos.h>
+#include <proto/keymap.h>
 #include <libraries/keymap.h>
-#include <clib/layers_protos.h>
-#include <clib/alib_protos.h>	/* For Coerce/Do/DoSuperMethod */
+#include <proto/layers.h>
+#include <proto/alib.h>	/* For Coerce/Do/DoSuperMethod */
 
-#include <pragmas/keymap_pragmas.h>
-#include <pragmas/layers_pragmas.h>
 
 /******************************************************************************/
 
@@ -114,7 +112,7 @@ NewMethod(
 
 			tei->tei_DrawInfo = dri;
 
-			if(IntuitionBase->lib_Version < 39)
+			if(IntuitionBase->LibNode.lib_Version < 39)
 			{
 				gotTheFrame = TRUE;
 			}
@@ -146,7 +144,7 @@ NewMethod(
 
 					memset(&inBox,0,sizeof(inBox));
 
-					DoMethodA((Object *)tei->tei_Frame,&frameBoxMsg);
+					DoMethodA((Object *)tei->tei_Frame,(Msg)&frameBoxMsg);
 				}
 				else
 				{
@@ -305,7 +303,7 @@ SetMethod(
 				frameBoxMsg.imp_DrInfo		= tei->tei_DrawInfo;
 				frameBoxMsg.imp_FrameFlags	= 0;
 
-				DoMethodA((Object *)tei->tei_Frame,&frameBoxMsg);
+				DoMethodA((Object *)tei->tei_Frame,(Msg)&frameBoxMsg);
 			}
 		}
 	}

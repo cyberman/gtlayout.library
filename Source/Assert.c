@@ -8,11 +8,9 @@
 
 #include <dos/dos.h>
 
-#include <clib/exec_protos.h>
-#include <clib/dos_protos.h>
+#include <proto/exec.h>
+#include <proto/dos.h>
 
-#include <pragmas/exec_pragmas.h>
-#include <pragmas/dos_pragmas.h>
 
 extern void kprintf(const char *,...);
 

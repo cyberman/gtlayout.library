@@ -76,7 +76,8 @@ LTP_Rescale(LayoutHandle *handle,BOOL trimWidth,BOOL trimHeight)
 
 		Forbid();
 
-		LTP_GetDefaultFont((struct TTextAttr *)(handle->TextAttr = &handle->CopyTextAttr));
+		handle->TextAttr = (struct TextAttr *)&handle->CopyTextAttr;
+		LTP_GetDefaultFont((struct TTextAttr *)handle->TextAttr);
 
 		LTP_SetFont(handle,LTP_OpenFont(handle->TextAttr));
 

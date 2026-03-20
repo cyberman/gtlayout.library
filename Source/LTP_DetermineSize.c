@@ -12,6 +12,7 @@
 #endif
 
 #include "Assert.h"
+#include "vbcc_shims.h"
 
 LONG
 LTP_GetPickerWidth(

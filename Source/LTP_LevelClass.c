@@ -15,7 +15,7 @@
 
 #include <graphics/gfxmacros.h>
 
-#include <clib/alib_protos.h>	/* For Coerce/Do/DoSuperMethod */
+#include <proto/alib.h>	/* For Coerce/Do/DoSuperMethod */
 
 #include <stdarg.h>
 

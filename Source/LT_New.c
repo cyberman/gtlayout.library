@@ -13,7 +13,7 @@
 
 /*****************************************************************************/
 
-#include <clib/alib_protos.h>	/* For NewList */
+#include <proto/alib.h>	/* For NewList */
 
 #include <stdarg.h>
 

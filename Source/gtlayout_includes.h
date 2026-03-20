@@ -28,17 +28,11 @@
 
 /*****************************************************************************/
 
-#include <clib/intuition_protos.h>
-#include <clib/graphics_protos.h>
-#include <clib/gadtools_protos.h>
-#include <clib/utility_protos.h>
-#include <clib/exec_protos.h>
-
-#include <pragmas/intuition_pragmas.h>
-#include <pragmas/graphics_pragmas.h>
-#include <pragmas/gadtools_pragmas.h>
-#include <pragmas/utility_pragmas.h>
-#include <pragmas/exec_sysbase_pragmas.h>
+#include <proto/exec.h>
+#include <proto/intuition.h>
+#include <proto/graphics.h>
+#include <proto/gadtools.h>
+#include <proto/utility.h>
 
 /*****************************************************************************/
 

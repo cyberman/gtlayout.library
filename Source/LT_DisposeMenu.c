@@ -66,7 +66,7 @@ LT_DisposeMenu(REG(a0) struct Menu *Menu)
 
 		CloseFont(Root->Font);
 
-		AsmDeletePool(Root->Pool,SysBase);
+		AsmDeletePool(Root->Pool,(struct Library *)SysBase);
 	}
 }
 
