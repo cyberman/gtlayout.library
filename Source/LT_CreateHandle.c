@@ -569,7 +569,7 @@ LT_CreateHandleTagList(REG(a0) struct Screen *Screen,REG(a1) struct TagItem *Tag
 
 					if(Handle->GrooveImage)
 					{
-						if(TypeOfMem(OCLASS(Handle->GrooveImage)->cl_Dispatcher.h_Entry))
+						if(TypeOfMem((APTR)OCLASS(Handle->GrooveImage)->cl_Dispatcher.h_Entry))
 							Handle->UseGroove = TRUE;
 					}
 				}
