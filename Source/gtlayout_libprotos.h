@@ -259,6 +259,7 @@ VOID LTP_Spread(LayoutHandle *Handle, ObjectNode *Group, LONG Width, LONG Height
 
 /* LTP_SPrintf.c */
 VOID SPrintf(STRPTR buffer, STRPTR formatString, ...);
+VOID SPrintfN(STRPTR buffer, LONG bufferSize, STRPTR formatString, ...);
 
 /* LTP_Storage.c */
 VOID LTP_GetStorage(ObjectNode *Node);

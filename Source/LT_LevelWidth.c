@@ -52,7 +52,7 @@ LTP_LevelWidth(LayoutHandle *handle,STRPTR levelFormat,DISPFUNC dispFunc,LONG mi
 
 			for(i = min ; i <= max ; i++)
 			{
-				SPrintf(buffer,levelFormat,(LONG)(*dispFunc)(NULL,i));
+				SPrintfN(buffer,sizeof(buffer),levelFormat,(LONG)(*dispFunc)(NULL,i));
 
 				len = strlen(buffer);
 
@@ -67,7 +67,7 @@ LTP_LevelWidth(LayoutHandle *handle,STRPTR levelFormat,DISPFUNC dispFunc,LONG mi
 		}
 		else
 		{
-			SPrintf(buffer,levelFormat,(LONG)(*dispFunc)(NULL,min));
+			SPrintfN(buffer,sizeof(buffer),levelFormat,(LONG)(*dispFunc)(NULL,min));
 
 			len = strlen(buffer);
 
@@ -79,7 +79,7 @@ LTP_LevelWidth(LayoutHandle *handle,STRPTR levelFormat,DISPFUNC dispFunc,LONG mi
 			if(len > localMaxWidth)
 				localMaxWidth = len;
 
-			SPrintf(buffer,levelFormat,(LONG)(*dispFunc)(NULL,max));
+			SPrintfN(buffer,sizeof(buffer),levelFormat,(LONG)(*dispFunc)(NULL,max));
 
 			len = strlen(buffer);
 

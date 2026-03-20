@@ -1060,7 +1060,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 							{
 								UBYTE LocalBuffer[20];
 
-								SPrintf(LocalBuffer,"%ld",Node->Special.Integer.Number);
+								SPrintfN(LocalBuffer,sizeof(LocalBuffer),"%ld",Node->Special.Integer.Number);
 
 								Gadget = CreateGadget(STRING_KIND,Handle->Previous,&NewGadget,
 									GTST_String,			LocalBuffer,

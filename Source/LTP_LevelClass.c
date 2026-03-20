@@ -1231,7 +1231,7 @@ LTP_LevelGadgetDrawLabel(LayoutHandle *Handle,ObjectNode *Node,BOOL FullRefresh)
 			if(Special->DispFunc)
 				Current = (*Special->DispFunc)(Node->Host,Current);
 
-			SPrintf(Buffer,Special->LevelFormat,Current);
+			SPrintfN(Buffer,sizeof(Buffer),Special->LevelFormat,Current);
 
 			LevelLen = strlen(Buffer);
 

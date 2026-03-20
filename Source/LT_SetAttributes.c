@@ -1066,7 +1066,7 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 									UBYTE				 buffer[20];
 									struct StringInfo	*stringInfo;
 
-									SPrintf(buffer,"%ld",num);
+									SPrintfN(buffer,sizeof(buffer),"%ld",num);
 
 									Exclude = GTIN_Number;
 
@@ -1098,7 +1098,7 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 									{
 										case '$':
 
-											SPrintf(buffer,"$%lx",num);
+											SPrintfN(buffer,sizeof(buffer),"$%lx",num);
 											break;
 
 										case '&':
@@ -1114,7 +1114,7 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 											for(Value = 0, Scale = 1 ; Number ; Number /= 8, Scale *= 10)
 												Value += (Number & 7) * Scale;
 
-											SPrintf(buffer,"&%ld",(LONG)(Sign * Value));
+											SPrintfN(buffer,sizeof(buffer),"&%ld",(LONG)(Sign * Value));
 											break;
 
 										case '%':
@@ -1130,14 +1130,14 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 											for(Value = 0, Scale = 1 ; Number ; Number /= 2, Scale *= 10)
 												Value += (Number & 1) * Scale;
 
-											SPrintf(buffer,"%%%ld",(LONG)(Sign * Value));
+											SPrintfN(buffer,sizeof(buffer),"%%%ld",(LONG)(Sign * Value));
 											break;
 
 										case '0':
 
 											if(Index[1] == 'x')
 											{
-												SPrintf(buffer,"0x%lx",num);
+												SPrintfN(buffer,sizeof(buffer),"0x%lx",num);
 												break;
 											}
 
@@ -1145,7 +1145,7 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 
 										default:
 
-											SPrintf(buffer,"%ld",num);
+											SPrintfN(buffer,sizeof(buffer),"%ld",num);
 											break;
 									}
 
