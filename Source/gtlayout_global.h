@@ -10,10 +10,17 @@
 
 /****************************************************************************/
 
+#if defined(__VBCC__)
+#define SAVE_DS
+#define ASM
+#define REG(x) __reg(#x)
+#define LIBENT
+#else
 #define SAVE_DS
 #define ASM	__asm
 #define REG(x)	register __ ## x
 #define LIBENT	SAVE_DS ASM
+#endif
 
 /****************************************************************************/
 
