@@ -2038,7 +2038,7 @@ LT_AddA(
 							struct Node	*TextNode;
 							struct MinList *List;
 
-							List = (struct List *)Node->Special.Integer.HistoryHook->h_Data;
+							List = (struct MinList *)Node->Special.Integer.HistoryHook->h_Data;
 
 							Node->Special.Integer.LayoutHandle = Handle;
 							Node->Special.Integer.NumHistoryLines = 0;
