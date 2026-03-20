@@ -171,7 +171,7 @@ LT_AddA(
 		ObjectNode *Node;
 		ULONG IDCMP;
 
-		IDCMP = NULL;
+		IDCMP = 0;
 
 		switch(Type)
 		{
