@@ -213,7 +213,7 @@ LT_DeleteHandle(REG(a0) LayoutHandle *Handle)
 
 				Handle->Window->UserPort = NULL;
 
-				ModifyIDCMP(Handle->Window,NULL);
+				ModifyIDCMP(Handle->Window,0);
 
 				Permit();
 			}
