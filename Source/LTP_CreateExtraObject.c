@@ -25,7 +25,7 @@ LTP_CreateExtraObject(LayoutHandle *handle,ObjectNode *parentNode,struct Gadget 
 		ng->ng_Width		= incAmount ? (4 + handle->GlyphWidth + 4) : LTP_GetPickerSize(handle);
 		ng->ng_GadgetText	= "";
 		ng->ng_UserData		= node;
-		ng->ng_Flags		= NULL;
+		ng->ng_Flags = 0;
 
 		if(incAmount)
 			node->Special.Incrementer.Amount = incAmount;
