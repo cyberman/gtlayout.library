@@ -102,7 +102,7 @@ ImageClassNew(struct IClass *class,Object *object,struct opSet *SetMethod)
 						{
 							CoerceMethod(class,object,OM_DISPOSE);
 
-							return(NULL);
+							return(0);
 						}
 
 						break;
@@ -121,14 +121,14 @@ ImageClassNew(struct IClass *class,Object *object,struct opSet *SetMethod)
 				{
 					CoerceMethod(class,object,OM_DISPOSE);
 
-					return(NULL);
+					return(0);
 				}
 
 					/* Check if the class has been replaced, assuming that the
 					 * replacement will live in memory rather than in ROM space.
 					 */
 
-				if(TypeOfMem(OCLASS(MoreInfo->FrameImage)->cl_Dispatcher.h_Entry))
+				if(TypeOfMem((APTR)OCLASS(MoreInfo->FrameImage)->cl_Dispatcher.h_Entry))
 					MoreInfo->UseFrame = TRUE;
 			}
 
@@ -136,7 +136,7 @@ ImageClassNew(struct IClass *class,Object *object,struct opSet *SetMethod)
 		}
 	}
 
-	return(NULL);
+	return(0);
 }
 
 
