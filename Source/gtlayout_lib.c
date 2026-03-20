@@ -545,7 +545,7 @@ LibExpunge(REG(a6) struct GTLayoutBase *GTLayoutBase)
 {
 	BPTR result;
 
-	if(GTLayoutBase->LibNode.lib_OpenCnt == 0 && GTLayoutBase->LibSegment != NULL)
+	if(GTLayoutBase->LibNode.lib_OpenCnt == 0 && GTLayoutBase->LibSegment != 0)
 	{
 		result = GTLayoutBase->LibSegment;
 
@@ -556,7 +556,7 @@ LibExpunge(REG(a6) struct GTLayoutBase *GTLayoutBase)
 	}
 	else
 	{
-		result = NULL;
+		result = 0;
 
 		GTLayoutBase->LibNode.lib_Flags |= LIBF_DELEXP;
 	}
@@ -585,7 +585,7 @@ LibClose(REG(a6) struct GTLayoutBase *GTLayoutBase)
 	if(GTLayoutBase->LibNode.lib_OpenCnt == 0 && (GTLayoutBase->LibNode.lib_Flags & LIBF_DELEXP))
 		result = LibExpunge(GTLayoutBase);
 	else
-		result = NULL;
+		result = 0;
 
 	return(result);
 }
@@ -595,7 +595,7 @@ LibClose(REG(a6) struct GTLayoutBase *GTLayoutBase)
 STATIC LONG
 LibNull(VOID)
 {
-	return(NULL);
+	return(0);
 }
 
 /*****************************************************************************/
