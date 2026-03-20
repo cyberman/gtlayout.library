@@ -29,7 +29,7 @@ struct SPrintfNContext
 };
 
 STATIC VOID
-SPrintfNPutChar(REG(a3) struct SPrintfNContext *context, REG(d0) UBYTE ch)
+SPrintfNPutChar(struct SPrintfNContext *context, UBYTE ch)
 {
 	if(context->Position + 1 < context->Length)
 		context->Buffer[context->Position++] = ch;
