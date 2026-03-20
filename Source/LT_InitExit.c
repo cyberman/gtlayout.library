@@ -191,10 +191,10 @@ LT_Init(VOID)
 
 			if(LocaleBase != NULL)
 			{
-				/* Guaranteed to open. */
 				DefaultLocale = OpenLocale(NULL);
 
-				LTP_DecimalPoint = DefaultLocale->loc_DecimalPoint;
+				if(DefaultLocale != NULL)
+					LTP_DecimalPoint = DefaultLocale->loc_DecimalPoint;
 
 				if(LocaleBase->lb_SysPatches)
 					LTP_NumberFormat = "%lD";
