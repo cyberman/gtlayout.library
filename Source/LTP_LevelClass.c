@@ -144,8 +144,7 @@ SliderSetup(struct SliderClassData *sd,WORD Reference,LONG Dimension)
 	if(sd->ThumbHeight < 8)
 		sd->ThumbHeight = 8;
 
-	InitBitMap(&sd->ThumbBitMap,min(8,dri->dri_Depth),sd->ThumbWidth * 2,sd->ThumbHeight);
-
+	InitBitMap(&sd->ThumbBitMap,((8 < dri->dri_Depth) ? 8 : dri->dri_Depth),sd->ThumbWidth * 2,sd->ThumbHeight);
 	GotPlanes = TRUE;
 
 	for(i = 0 ; i < sd->ThumbBitMap.Depth ; i++)

@@ -470,7 +470,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 						#else
 						{
 							IsNonStandardButton = (BOOL)(	(Node->Special.Button.Lines != NULL) ||
-															(Node->Special.Button.ReturnKey != NULL)
+															(Node->Special.Button.ReturnKey != 0)
 														);
 						}
 						#endif /* OLD_STYLE_DEFAULT_KEY */
@@ -497,7 +497,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 							TAG_DONE))
 							{
 								NewGadget.ng_GadgetText	= "";
-								NewGadget.ng_Flags		= NULL;
+								NewGadget.ng_Flags = 0;
 
 								if(Gadget = CreateGadgetA(GENERIC_KIND,Handle->Previous,&NewGadget,NULL))
 								{
@@ -774,7 +774,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 									TAG_DONE))
 									{
 										NewGadget.ng_GadgetText	= "";
-										NewGadget.ng_Flags		= NULL;
+										NewGadget.ng_Flags = 0;
 
 										if(Gadget = CreateGadgetA(GENERIC_KIND,Handle->Previous,&NewGadget,NULL))
 										{
