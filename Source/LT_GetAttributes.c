@@ -284,7 +284,7 @@ LT_GetAttributesA(REG(a0) LayoutHandle *Handle,REG(d0) LONG ID,REG(a1) struct Ta
 								if(Node->Type == BOOPSI_KIND)
 									*Value = (LONG)Node->Host;
 								else
-									*Value = NULL;
+									*Value = 0;
 
 								break;
 						}
@@ -394,7 +394,7 @@ LT_GetAttributesA(REG(a0) LayoutHandle *Handle,REG(d0) LONG ID,REG(a1) struct Ta
 						if(Gadget && GetAttr(Node->Special.BOOPSI.TagCurrent,Gadget,&Storage))
 							return((LONG)Storage);
 						else
-							return(NULL);
+							return(0);
 					}
 				}
 				#endif	/* DO_BOOPSI_KIND */
@@ -505,5 +505,5 @@ LT_GetAttributesA(REG(a0) LayoutHandle *Handle,REG(d0) LONG ID,REG(a1) struct Ta
 		}
 	}
 
-	return(NULL);
+	return(0);
 }
