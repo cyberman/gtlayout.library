@@ -21,15 +21,30 @@
 
 /*****************************************************************************/
 
-STATIC VOID
-LocalAddPart(STRPTR Base,STRPTR Name)
+STATIC BOOL
+LocalAddPart(STRPTR Base, LONG BaseSize, STRPTR Name)
 {
-	LONG Len = strlen(Base);
+	LONG Len;
+	LONG NameLen;
 
-	if(Base[Len - 1] != ':')
-		strcat(Base,"/");
+	Len = strlen(Base);
+	NameLen = strlen(Name);
 
-	strcat(Base,Name);
+	if(Len > 0 && Base[Len - 1] != ':')
+	{
+		if(Len + 1 >= BaseSize)
+			return(FALSE);
+
+		Base[Len++] = '/';
+		Base[Len] = '\0';
+	}
+
+	if(Len + NameLen >= BaseSize)
+		return(FALSE);
+
+	strcpy(&Base[Len],Name);
+
+	return(TRUE);
 }
 
 STATIC struct Library *
@@ -59,22 +74,26 @@ OpenClass(STRPTR Name)
 		if(Process->pr_Task.tc_Node.ln_Type == NT_PROCESS && Process->pr_HomeDir != NULL)
 		{
 			strcpy(LocalBuffer,"PROGDIR:Classes/Gadgets");
-			LocalAddPart(LocalBuffer,Name);
 
-			Result = OpenLibrary(LocalBuffer,0);
+			if(LocalAddPart(LocalBuffer,sizeof(LocalBuffer),Name))
+					Result = OpenLibrary(LocalBuffer,0);
 		}
 
 		if(!Result)
 		{
 			strcpy(LocalBuffer,":Classes/Gadgets");
-			LocalAddPart(LocalBuffer,Name);
 
-			if(!(Result = OpenLibrary(LocalBuffer,0)))
+			if(LocalAddPart(LocalBuffer,sizeof(LocalBuffer),Name))
+				Result = OpenLibrary(LocalBuffer,0);
+
+			if(!Result)
 			{
 				strcpy(LocalBuffer,"Gadgets");
-				LocalAddPart(LocalBuffer,Name);
 
-				if(!(Result = OpenLibrary(LocalBuffer,0)))
+				if(LocalAddPart(LocalBuffer,sizeof(LocalBuffer),Name))
+					Result = OpenLibrary(LocalBuffer,0);
+
+				if(!Result)
 					Result = OpenLibrary(Name,0);
 			}
 		}
