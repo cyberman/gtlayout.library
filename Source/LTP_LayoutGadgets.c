@@ -71,7 +71,7 @@ OpenClass(STRPTR Name)
 			}
 		}
 
-		if(Process->pr_Task.tc_Node.ln_Type == NT_PROCESS && Process->pr_HomeDir != NULL)
+		if(Process->pr_Task.tc_Node.ln_Type == NT_PROCESS && Process->pr_HomeDir != 0)
 		{
 			strcpy(LocalBuffer,"PROGDIR:Classes/Gadgets");
 
@@ -239,7 +239,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 
 					default:
 
-						NewGadget.ng_Flags = NULL;
+						NewGadget.ng_Flags = 0;
 						break;
 				}
 
@@ -846,7 +846,7 @@ LTP_LayoutGadgets(LayoutHandle *Handle,ObjectNode *Group,LONG Left,LONG Top,LONG
 								GTPA_Depth,				Node->Special.Palette.Depth,
 								GTPA_Color,				Node->Current,
 								GTPA_ColorOffset,		Node->Min,
-								GTPA_IndicatorWidth,	max(10,Node->Width / (Node->Max - Node->Min + 1)),
+								GTPA_IndicatorWidth, ((10 > (Node->Width / (Node->Max - Node->Min + 1))) ? 10 : (Node->Width / (Node->Max - Node->Min + 1))),
 								GTPA_IndicatorHeight,	Node->Height,
 
 								Node->Special.Palette.ColourTable ? GTPA_ColorTable : TAG_IGNORE,Node->Special.Palette.ColourTable,
