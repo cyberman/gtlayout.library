@@ -21,6 +21,68 @@
 
 /*****************************************************************************/
 
+STATIC VOID
+LTP_FormatUnsignedBaseText(STRPTR buffer,LONG bufferSize,ULONG value,UBYTE prefix,ULONG base)
+{
+	UBYTE temp[40];
+	LONG pos = 0;
+	LONG out = 0;
+
+	if(buffer == NULL || bufferSize <= 0 || (base != 2 && base != 8))
+		return;
+
+	if(prefix != 0)
+		temp[pos++] = prefix;
+
+	if(value == 0)
+	{
+		temp[pos++] = '0';
+	}
+	else
+	{
+		UBYTE digits[33];
+		LONG count = 0;
+
+		while(value != 0 && count < (LONG)sizeof(digits))
+		{
+			digits[count++] = (UBYTE)('0' + (value % base));
+			value /= base;
+		}
+
+		while(count > 0)
+			temp[pos++] = digits[--count];
+	}
+
+	if(pos >= bufferSize)
+		pos = bufferSize - 1;
+
+	for(out = 0 ; out < pos ; out++)
+		buffer[out] = temp[out];
+
+	buffer[out] = '\0';
+}
+
+STATIC VOID
+LTP_FormatSignedBaseText(STRPTR buffer,LONG bufferSize,LONG number,UBYTE prefix,ULONG base)
+{
+	if(number < 0)
+	{
+		if(buffer != NULL && bufferSize > 1)
+		{
+			buffer[0] = '-';
+			LTP_FormatUnsignedBaseText(&buffer[1],bufferSize - 1,(ULONG)(-number),prefix,base);
+		}
+		else if(buffer != NULL && bufferSize > 0)
+		{
+			buffer[0] = '\0';
+		}
+	}
+	else
+	{
+		LTP_FormatUnsignedBaseText(buffer,bufferSize,(ULONG)number,prefix,base);
+	}
+}
+
 VOID
 LT_SetAttributes(LayoutHandle *handle,LONG id,...)
 {
@@ -1084,8 +1146,6 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 									UBYTE				 buffer[40];
 									struct StringInfo	*stringInfo;
 									STRPTR				 Index;
-									LONG				 Value,Number = num,
-														 Scale,Sign;
 
 									stringInfo = (struct StringInfo *)Gadget->SpecialInfo;
 
@@ -1103,34 +1163,12 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 
 										case '&':
 
-											if(Number < 0)
-											{
-												Sign = -1;
-												Number = -Number;
-											}
-											else
-												Sign = 1;
-
-											for(Value = 0, Scale = 1 ; Number ; Number /= 8, Scale *= 10)
-												Value += (Number & 7) * Scale;
-
-											SPrintfN(buffer,sizeof(buffer),"&%ld",(LONG)(Sign * Value));
+											LTP_FormatSignedBaseText(buffer,sizeof(buffer),num,'&',8);
 											break;
 
 										case '%':
 
-											if(Number < 0)
-											{
-												Sign = -1;
-												Number = -Number;
-											}
-											else
-												Sign = 1;
-
-											for(Value = 0, Scale = 1 ; Number ; Number /= 2, Scale *= 10)
-												Value += (Number & 1) * Scale;
-
-											SPrintfN(buffer,sizeof(buffer),"%%%ld",(LONG)(Sign * Value));
+											LTP_FormatSignedBaseText(buffer,sizeof(buffer),num,'%',2);
 											break;
 
 										case '0':
