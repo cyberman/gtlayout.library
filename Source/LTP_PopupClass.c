@@ -235,7 +235,7 @@ BoxRender(
 
 		Info->LastLabelDrawn = Active;	// IMPORTANT: must be set up here to DrawOneBox can find it
 
-		for(NULL ; Index < Info->NumLabels && Height > 0 ; Index++, Top += Info->SingleHeight, Height -= Info->SingleHeight)
+		for(; Index < Info->NumLabels && Height > 0 ; Index++, Top += Info->SingleHeight, Height -= Info->SingleHeight)
 		{
 			if(Index == Active)
 			{
@@ -672,7 +672,7 @@ SetMethod(
 			NeedRefresh = TRUE;
 	}
 
-	NewLabels = (STRPTR *)GetTagData(PIA_Labels,NULL,SetInfo->ops_AttrList);
+	NewLabels = (STRPTR *)GetTagData(PIA_Labels,0,SetInfo->ops_AttrList);
 	if(NewLabels != NULL)
 	{
 		for(LabelCount = 0 ; NewLabels[LabelCount] != NULL ; LabelCount++)
