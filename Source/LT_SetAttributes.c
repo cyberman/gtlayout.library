@@ -344,7 +344,7 @@ LT_SetAttributesA(REG(a0) LayoutHandle *handle,REG(d0) LONG id,REG(a1) struct Ta
 							STRPTR String;
 							LONG Len;
 
-							String = (STRPTR)TagList->ti_Data;
+							String = (STRPTR)ThisTag->ti_Data;
 
 							if(String)
 								Len = strlen(String);
