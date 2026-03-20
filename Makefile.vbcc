@@ -1,0 +1,27 @@
+VBCC ?= /opt/amiga/vbcc
+VC   := vc +aos68k
+
+SRC_DIR := Source
+OBJ_DIR := build/vbcc
+
+SOURCES := $(wildcard $(SRC_DIR)/*.c)
+OBJECTS := $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SOURCES))
+
+.PHONY: all objs clean list
+
+all: objs
+
+objs: $(OBJECTS)
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	VBCC=$(VBCC) $(VC) -c $< -o $@
+
+list:
+	@printf '%s\n' $(SOURCES)
+
+clean:
+	rm -rf $(OBJ_DIR)
+
