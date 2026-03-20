@@ -58,7 +58,7 @@ LTP_CloneScreen(struct LayoutHandle *Handle,LONG Width,LONG Height)
 	{
 		if(V39)
 		{
-			AllocationSize = sizeof(struct ColourRecord) + sizeof(struct ColourTriplet) * NumColours;
+			AllocationSize = sizeof(struct ColourRecord) + sizeof(struct ColourTriplet) * (NumColours - 1);
 
 			if(!(ColourRecord = (struct ColourRecord *)LTP_Alloc(Handle,AllocationSize)))
 			{

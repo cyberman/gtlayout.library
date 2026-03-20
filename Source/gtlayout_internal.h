@@ -857,7 +857,7 @@ struct ColourRecord
 	UWORD			NumColours;	// Number of colours in this chunk
 	UWORD			FirstColour;	// First colour entry to set
 
-	struct ColourTriplet	Triplets[0];	// Table entries
+	struct ColourTriplet	Triplets[1];	// Table entries
 
 	WORD			Arnold; 	// Array terminator, needs to be set to zero
 };
