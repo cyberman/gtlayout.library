@@ -300,7 +300,7 @@ LT_BuildA(REG(a0) LayoutHandle *handle,REG(a1) struct TagItem *TagParams)
 	bounds 				= NULL;
 	extraWidth			= 0,
 	extraHeight			= 0;
-	IDCMP				= NULL;
+	IDCMP = 0;
 	align				= 0;
 	LocalMenu			= NULL;
 	LocalMenuTags		= NULL;
