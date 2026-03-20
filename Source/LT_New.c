@@ -106,7 +106,7 @@ LT_AddL(LayoutHandle *handle,LONG type,ULONG labelID,LONG id,...)	/* link librar
 		else
 			handle->Failed = TRUE;
 
-		va_end(varArgs);
+		va_end(varArg);
 	}
 }
 
