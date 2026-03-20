@@ -104,22 +104,6 @@ struct TextEditContext
 
 /******************************************************************************/
 
-extern APTR __asm AsmCreatePool(register __d0 ULONG MemFlags,
-                                register __d1 ULONG PuddleSize,
-                                register __d2 ULONG ThreshSize,
-                                register __a6 struct Library * SysBase);
-
-extern VOID __asm AsmDeletePool(register __a0 APTR PoolHeader,
-                                register __a6 struct Library * SysBase);
-
-extern APTR __asm AsmAllocPooled(register __a0 APTR PoolHeader,
-                                 register __d0 ULONG Size,
-                                 register __a6 struct Library * SysBase);
-
-extern VOID __asm AsmFreePooled(register __a0 APTR PoolHeader,
-                                register __a1 APTR Memory,
-                                register __d0 ULONG MemSize,
-                                register __a6 struct Library * SysBase);
 
 /******************************************************************************/
 
@@ -241,7 +225,10 @@ TE_DrawComplete(
 		{
 			LONG numLinesToScroll;
 
-			numLinesToScroll = abs(tec->tec_PreviousFirstLine - tec->tec_FirstLine);
+			numLinesToScroll =
+				(tec->tec_PreviousFirstLine > tec->tec_FirstLine) ?
+				(tec->tec_PreviousFirstLine - tec->tec_FirstLine) :
+				(tec->tec_FirstLine - tec->tec_PreviousFirstLine);
 
 			if(numLinesToScroll > 0 && numLinesToScroll < tec->tec_NumLines)
 			{
@@ -1653,7 +1640,7 @@ TE_CursorPageUp(struct TextEditContext * tec)
 	else
 		numLines = (tec->tec_CursorY - tec->tec_FirstLine);
 
-	TE_CursorUp(tec,max(1,numLines));
+	TE_CursorUp(tec, (numLines > 1) ? numLines : 1);
 }
 
 VOID
@@ -1666,7 +1653,7 @@ TE_CursorPageDown(struct TextEditContext * tec)
 	else
 		numLines = tec->tec_NumLines-1 - (tec->tec_CursorY - tec->tec_FirstLine);
 
-	TE_CursorDown(tec,max(1,numLines));
+	TE_CursorDown(tec, (numLines > 1) ? numLines : 1);
 }
 
 /******************************************************************************/

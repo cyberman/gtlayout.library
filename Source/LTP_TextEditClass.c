@@ -18,6 +18,7 @@
 /******************************************************************************/
 
 #include <clib/keymap_protos.h>
+#include <libraries/keymap.h>
 #include <clib/layers_protos.h>
 #include <clib/alib_protos.h>	/* For Coerce/Do/DoSuperMethod */
 
@@ -37,11 +38,6 @@
 
 /******************************************************************************/
 
-#define RAWKEY_BACKSPACE	65
-#define RAWKEY_TAB			66
-#define RAWKEY_ENTER		67
-#define RAWKEY_RETURN		68
-#define RAWKEY_HELP			95
 
 /******************************************************************************/
 
